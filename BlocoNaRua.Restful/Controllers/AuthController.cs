@@ -180,7 +180,7 @@ public class AuthController(IAuthService authService) : ControllerBase
             // Location header is set directly. Fragment, not query string — RFC 8252 §7.5.
             Response.StatusCode = StatusCodes.Status302Found;
             Response.Headers.Location =
-                $"bloconarua://auth/callback#access_token={Uri.EscapeDataString(accessToken)}" +
+                $"br.com.bloconarua.app://auth/callback#access_token={Uri.EscapeDataString(accessToken)}" +
                 $"&refresh_token={Uri.EscapeDataString(refreshToken)}" +
                 $"&expires_in={expiresIn}&token_type=bearer";
             return Empty;
