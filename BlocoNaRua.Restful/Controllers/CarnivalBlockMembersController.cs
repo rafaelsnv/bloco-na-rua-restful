@@ -81,7 +81,8 @@ public class CarnivalBlockMembersController(ICarnivalBlockMembersService carniva
             if (blockMember == null)
                 return BadRequest();
 
-            var memberId = blockMember.MemberId ?? await _memberIdentityService.GetMemberIdAsync();
+            var loggedMemberId = await _memberIdentityService.GetMemberIdAsync();
+            var memberId = blockMember.MemberId ?? loggedMemberId;
 
             var entity = new CarnivalBlockMembersEntity(
                 id: 0,
@@ -90,7 +91,7 @@ public class CarnivalBlockMembersController(ICarnivalBlockMembersService carniva
                 role: blockMember.Role
             );
 
-            await _carnivalBlockMembersService.CreateAsync(entity, memberId);
+            await _carnivalBlockMembersService.CreateAsync(entity, loggedMemberId);
             return CreatedAtAction
             (
                 nameof(GetBlocksMembersByBlockId),

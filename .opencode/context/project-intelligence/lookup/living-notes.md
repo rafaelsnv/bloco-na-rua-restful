@@ -1,4 +1,4 @@
-<!-- Context: project-intelligence/notes | Priority: high | Version: 3.1 | Updated: 2026-11-18 -->
+<!-- Context: project-intelligence/notes | Priority: high | Version: 3.2 | Updated: 2026-12-04 -->
 
 # Living Notes
 
@@ -83,6 +83,7 @@
 | `POST /api/v1/MeetingPresences` returns 500 | High | Likely a stale symptom from the pre-JWT identity flow — the backend now owns identity via JWT | ⚠️ Likely stale — needs re-verification under JWT auth (2026-11-17); see TKT-002/TKT-003 |
 | `GET /api/v1/MeetingPresences/meeting/{id}` returns 404 for empty meetings | Info | Expected — no rows yet | Handled gracefully on frontend |
 | `enableOnBackInvokedCallback` warning on Android 14+ | Low | Fixed in Flutter side via `AndroidManifest.xml` | ✅ Fixed (companion repo, 2026-07-19) |
+| `POST /api/v1/CarnivalBlockMembers` returned 401 for block owners/managers | High | Fixed 2026-12-04 | ✅ Resolved — controller passed `blockMember.MemberId` (the *target* member) as the acting `loggedMemberId`, so the Owner/Manager role check ran against the new member. Fix: acting member always resolved from the JWT (`GetMemberIdAsync()`), body `MemberId` is only the target (`CarnivalBlockMembersController.cs`). |
 | Startup skips ~248 frames on Flutter (companion) | Low | Needs profiling — likely heavy initial repo construction | Open |
 
 ### Issue Details
